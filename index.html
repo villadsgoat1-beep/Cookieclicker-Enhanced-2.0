@@ -1,248 +1,308 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Cookie Clicker – FULL FIXED</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#382719">
+<title>Cookie Clicker Enhanced 2.0</title>
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #2b1d0e;
-    color: white;
-    display: flex;
+:root{
+  --ink:#382719;--ink-soft:#70563c;--paper:#fbf3e5;--paper-deep:#f1e3cc;
+  --line:#d9c4a4;--accent:#a94e2e;--accent-dark:#7e351f;--gold:#d79a35;
+  --green:#51784b;--muted:#8c7962;--shadow:0 5px 18px #4c321b18;
 }
-
-/* LEFT */
-#left {
-    width: 40%;
-    text-align: center;
-    padding-top: 20px;
-}
-
-#cookieWrapper {
-    position: relative;
-    width: 300px;
-    margin: auto;
-}
-
-#cookie {
-    width: 300px;
-    cursor: pointer;
-}
-
-/* ACCESSORIES */
-.accessory {
-    position: absolute;
-    pointer-events: none;
-    z-index: 50;
-}
-
-/* RIGHT */
-#right {
-    width: 60%;
-    background: #3a260f;
-    padding: 15px;
-    overflow-y: auto;
-}
-
-.panel {
-    background: #4a3218;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-}
-
-button {
-    width: 100%;
-    margin: 4px 0;
-    padding: 8px;
-    background: #6b4a1f;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#e8dbc4;color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #d79a35;outline-offset:2px}
+.topbar{height:auto;min-height:64px;background:#382719;color:#f8eedb;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:4px solid #9a6738}
+.brand{font-family:Georgia,serif;font-size:1.15rem;font-weight:bold;letter-spacing:.04em}
+.brand small{display:block;color:#d4bd9b;font:10px/1.2 Arial,sans-serif;letter-spacing:.22em;margin-top:3px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:1px solid #8e7558;background:#4a3524;color:#fff4e0;padding:7px 12px;border-radius:4px;font:12px Arial,sans-serif}
+.small-btn:hover{background:#65482d}
+.layout{max-width:1450px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(290px,.85fr) minmax(500px,1.45fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.cookie-side{padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:650px;position:sticky;top:15px;align-self:start}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:1.55rem;margin:0 0 3px}
+.subtitle{margin:0 0 18px;color:var(--muted);font:13px Arial,sans-serif}
+.balance{font:bold clamp(2rem,4vw,3.2rem)/1.15 Georgia,serif;color:#93452a;overflow-wrap:anywhere}
+.balance-label{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.stat{padding:10px 6px;border:1px solid #e3d2b7;background:#f6ead6;border-radius:5px}
+.stat b{display:block;font:bold 1.15rem Georgia,serif;color:#4a3220}
+.stat small{font:10px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cookie-stage{width:min(78vw,360px);aspect-ratio:1;position:relative;margin:4px auto 12px}
+#cookieButton{width:100%;height:100%;position:relative;border:0;padding:0;background:transparent;transition:transform .12s;touch-action:manipulation}
+#cookieButton:active{transform:scale(.965)}
+#cookieSvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 5px #5b351f33)}
+.accessory-layer{position:absolute;inset:0;pointer-events:none}
+.accessory-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px #4b2b1d55)}
+.click-hint{font:12px Arial,sans-serif;color:var(--muted)}
+.progress-wrap{width:100%;margin-top:auto;text-align:left;padding-top:20px}
+.progress-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:11px Arial,sans-serif}
+.progress{height:8px;background:#e4d4bb;border-radius:20px;overflow:hidden;margin-top:6px}
+.progress>i{display:block;height:100%;width:0;background:#ba713b;border-radius:20px;transition:width .25s}
+.right-side{min-width:0}
+.tabs{display:flex;gap:0;overflow:auto;padding:7px;margin-bottom:12px;background:#efe2cd}
+.tab{flex:1;min-width:92px;border:0;border-right:1px solid #ddc9aa;background:transparent;padding:10px 8px;font:bold 12px Arial,sans-serif;color:#76593d}
+.tab:last-child{border-right:0}
+.tab:hover{background:#e8d6b9}
+.tab.active{background:#93452a;color:#fff6e8;border-radius:4px}
+.shop-panel{padding:18px;display:none}
+.shop-panel.active{display:block}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 13px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.section-title h2{margin:0;font-size:1.25rem}
+.section-title span{color:var(--muted);font:11px Arial,sans-serif}
+.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shop-item{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;padding:10px;border:1px solid #dfcfb5;border-radius:5px;background:#fff9ef;transition:background .15s,border .15s}
+.shop-item:hover:not(:disabled){background:#fff1d9;border-color:#bb8150}
+.shop-item:disabled{opacity:.64;cursor:default}
+.shop-item.affordable{border-color:#b78a5b}
+.item-icon{width:43px;height:43px;flex:0 0 43px;border:1px solid #ead8bd;border-radius:4px;background:#f4e7d2;display:grid;place-items:center}
+.item-icon svg{width:34px;height:34px}
+.item-copy{min-width:0;flex:1}
+.item-name{display:flex;align-items:center;justify-content:space-between;gap:5px;font:bold 13px Arial,sans-serif}
+.item-desc{font:11px/1.35 Arial,sans-serif;color:#86735e;margin-top:3px}
+.item-price{font:bold 11px Arial,sans-serif;color:#93452a;margin-top:5px}
+.badge{font:9px Arial,sans-serif;text-transform:uppercase;color:#fff;background:#66805a;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.notice{padding:10px 12px;border-left:3px solid #bd874a;background:#f4e8d5;color:#75583b;margin-bottom:13px;font:12px/1.4 Arial,sans-serif}
+.wardrobe-title{font:bold 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#846a4d;margin:14px 0 8px}
+.equipment-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.equip-slot{min-width:0;padding:9px 6px;background:#f5e9d7;border:1px solid #e0ceb2;border-radius:5px;text-align:center}
+.equip-slot b{display:block;font:10px Arial,sans-serif;text-transform:uppercase;color:#8b7357;letter-spacing:.04em}
+.equip-slot span{display:block;min-height:32px;margin:5px 0;font:bold 11px Arial,sans-serif;overflow-wrap:anywhere}
+.equip-slot button{border:1px solid #c9a980;background:#fff8ed;border-radius:3px;padding:4px 6px;font:10px Arial,sans-serif}
+.equip-slot button:disabled{opacity:.45;cursor:default}
+.accessory-preview{width:48px;height:48px;flex:0 0 48px;background:#f4e7d2;border:1px solid #ead8bd;border-radius:4px;position:relative}
+.accessory-preview svg{width:100%;height:100%}
+.item-actions{display:flex;gap:5px;margin-top:6px}
+.item-actions button{border:1px solid #c9a980;background:#fff7e9;padding:4px 8px;border-radius:3px;font:10px Arial,sans-serif}
+.item-actions button.primary{background:#93452a;border-color:#93452a;color:white}
+.item-actions button:disabled{opacity:.5;cursor:default}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.statbox{padding:13px;background:#f5e9d7;border:1px solid #e4d3b9;border-radius:5px}
+.statbox span{display:block;color:var(--muted);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.statbox b{font:bold 1.2rem Georgia,serif;color:#5a3d27}
+.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.achievement{padding:11px;border:1px solid #e0ceb2;background:#fff9ef;border-radius:5px}
+.achievement.locked{opacity:.43;filter:grayscale(1)}
+.achievement b{display:block;font:bold 12px Arial,sans-serif}
+.achievement small{display:block;color:var(--muted);font:11px Arial,sans-serif;margin-top:4px}
+.medal{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dfc18d;color:#65431f;font:bold 11px Georgia,serif;margin-right:5px}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #d2bea0;border-radius:5px;grid-column:1/-1;font:12px Arial,sans-serif}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#382719;color:#fff0d4;padding:10px 18px;border:1px solid #a87b4d;border-radius:4px;box-shadow:0 5px 20px #0003;opacity:0;pointer-events:none;transition:.22s;z-index:30;font:12px Arial,sans-serif}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.float{position:absolute;color:#8d3f25;font:bold 18px Georgia,serif;pointer-events:none;animation:floatUp .9s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-65px);opacity:0}}
+.golden{position:fixed;z-index:20;width:54px;height:54px;border-radius:50%;border:3px solid #986022;background:radial-gradient(circle at 35% 30%,#fff0a8,#e6a52d 60%,#a86620);box-shadow:0 3px 12px #63401988;cursor:pointer}
+.golden:before{content:"✦";font-size:28px;color:#fff4c4}
+.footer-note{text-align:center;color:#8b765d;font:10px Arial,sans-serif;padding:0 12px 18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.cookie-side{position:relative;top:auto;min-height:0}.cookie-stage{width:min(78vw,340px)}.progress-wrap{margin-top:15px}.item-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:10px 12px;align-items:flex-start;flex-direction:column}.brand{font-size:1rem}.layout{padding:9px}.cookie-side{padding:16px}.shop-panel{padding:12px}.equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.achievement-list{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column;gap:4px}}
 </style>
 </head>
-
 <body>
-
-<!-- LEFT -->
-<div id="left">
-    <h2>🍪 Cookies: <span id="cookiesCount">0</span></h2>
-    <h3>CPS: <span id="cpsCount">0</span></h3>
-    <h4>Clicks: <span id="clicksCount">0</span></h4>
-
-    <div id="cookieWrapper">
-        <img id="cookie"
-        src="data:image/svg+xml;utf8,
-        <svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>
-        <circle cx='150' cy='150' r='140' fill='%23c68642'/>
-        <circle cx='110' cy='120' r='10' fill='%23333'/>
-        <circle cx='170' cy='160' r='12' fill='%23333'/>
-        <circle cx='140' cy='190' r='8' fill='%23333'/>
-        </svg>">
+<header class="topbar">
+  <div class="brand">COOKIE CLICKER <span style="color:#d8a85f">ENHANCED 2.0</span><small>THE LITTLE BAKERY THAT COULD</small></div>
+  <div class="top-actions">
+    <button class="small-btn" id="saveBtn">Save game</button>
+    <button class="small-btn" id="soundBtn" aria-pressed="false">Sound: off</button>
+    <button class="small-btn" id="resetBtn">New game</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="card cookie-side">
+    <h1>The Cookie Bakery</h1><p class="subtitle">A fresh batch starts with one click.</p>
+    <div class="balance" id="cookies">0</div><div class="balance-label">cookies in the jar</div>
+    <div class="stats">
+      <div class="stat"><b id="cps">0</b><small>Cookies / second</small></div>
+      <div class="stat"><b id="clickPower">1</b><small>Cookies / click</small></div>
     </div>
-</div>
-
-<!-- RIGHT -->
-<div id="right">
-
-<div class="panel">
-<h3>🏗️ Bygninger</h3>
-<button onclick="buyBuilding('cursor')">
-Cursor (<span id="cursorCount">0</span>) – <span id="cursorPrice">15</span>
-</button>
-<button onclick="buyBuilding('grandma')">
-Bedstemor (<span id="grandmaCount">0</span>) – <span id="grandmaPrice">100</span>
-</button>
-</div>
-
-<div class="panel">
-<h3>⬆️ Upgrades</h3>
-<button onclick="buyUpgrade('cursor')">Dobbelt Cursor (100 cookies)</button>
-<button onclick="buyUpgrade('grandma')">Dobbelt Bedstemor (500 cookies)</button>
-</div>
-
-<div class="panel">
-<h3>🎨 Accessories (Clicks)</h3>
-<button onclick="buyAccessory('hat')">🎩 Hat – 50</button>
-<button onclick="buyAccessory('glasses')">🕶️ Briller – 75</button>
-<button onclick="buyAccessory('moustache')">👨 Overskæg – 100</button>
-<button onclick="buyAccessory('crown')">👑 Krone – 200</button>
-</div>
-
-</div>
-
+    <div class="cookie-stage" id="cookieStage">
+      <button id="cookieButton" aria-label="Click to bake a cookie">
+        <svg id="cookieSvg" viewBox="0 0 300 300" role="img" aria-label="A round chocolate chip cookie">
+          <defs>
+            <radialGradient id="dough" cx="38%" cy="28%"><stop stop-color="#f6c77e"/><stop offset=".7" stop-color="#d99149"/><stop offset="1" stop-color="#a95d2c"/></radialGradient>
+            <radialGradient id="doughLight" cx="35%" cy="20%"><stop stop-color="#fff5d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff5d8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="150" cy="153" r="130" fill="#74401f" opacity=".3"/>
+          <path d="M150 20 C181 19 204 32 222 48 C249 62 273 91 279 119 C291 151 279 185 265 207 C249 239 223 260 195 274 C162 291 125 279 99 271 C67 260 41 235 28 207 C12 174 19 137 25 110 C34 76 58 48 88 34 C107 24 129 19 150 20Z" fill="url(#dough)" stroke="#985322" stroke-width="7"/>
+          <ellipse cx="113" cy="88" rx="82" ry="55" fill="url(#doughLight)"/>
+          <g fill="#58301e">
+            <ellipse cx="91" cy="83" rx="11" ry="8" transform="rotate(25 91 83)"/><ellipse cx="166" cy="72" rx="13" ry="9"/>
+            <ellipse cx="210" cy="119" rx="10" ry="13" transform="rotate(30 210 119)"/><ellipse cx="128" cy="145" rx="12" ry="9"/>
+            <ellipse cx="70" cy="169" rx="10" ry="8"/><ellipse cx="183" cy="190" rx="13" ry="9"/>
+            <ellipse cx="91" cy="222" rx="11" ry="8"/><ellipse cx="225" cy="207" rx="9" ry="12"/>
+            <ellipse cx="151" cy="245" rx="10" ry="7"/><ellipse cx="50" cy="128" rx="8" ry="11"/>
+          </g>
+          <g fill="#f8d99c" opacity=".55"><circle cx="70" cy="105" r="4"/><circle cx="190" cy="95" r="4"/><circle cx="150" cy="205" r="3"/><circle cx="235" cy="160" r="4"/></g>
+        </svg>
+      </button>
+      <div class="accessory-layer" id="accessoryLayer" aria-label="Equipped cookie accessories"></div>
+    </div>
+    <div class="click-hint">Click the cookie to bake • Look out for a rare golden crumb.</div>
+    <div class="progress-wrap"><div class="progress-head"><span>Next lifetime milestone</span><span id="milestoneText">25 cookies</span></div><div class="progress"><i id="milestoneBar"></i></div></div>
+  </section>
+  <section class="right-side">
+    <nav class="tabs card" aria-label="Game sections">
+      <button class="tab active" data-tab="buildings">Buildings</button>
+      <button class="tab" data-tab="upgrades">Upgrades</button>
+      <button class="tab" data-tab="accessories">Wardrobe</button>
+      <button class="tab" data-tab="achievements">Awards</button>
+      <button class="tab" data-tab="stats">Statistics</button>
+    </nav>
+    <section class="card shop-panel active" id="panel-buildings"><div class="section-title"><h2>Production buildings</h2><span>Build your cookie empire, one oven at a time.</span></div><div class="item-grid" id="buildingList"></div></section>
+    <section class="card shop-panel" id="panel-upgrades"><div class="section-title"><h2>Research & improvements</h2><span>Permanent improvements for your bakery.</span></div><div class="notice">Each upgrade can only be purchased once. Its effect is applied immediately and stays active in this save.</div><div class="item-grid" id="upgradeList"></div></section>
+    <section class="card shop-panel" id="panel-accessories">
+      <div class="section-title"><h2>Cookie wardrobe</h2><span>Owned items can be equipped or removed at any time.</span></div>
+      <div class="notice">One item per slot: a new hat replaces the current hat, it never stacks on top of another hat. Buying an accessory equips it automatically. Use Remove to take it off.</div>
+      <div class="wardrobe-title">Currently equipped</div><div class="equipment-grid" id="equipmentGrid"></div>
+      <div class="wardrobe-title">Your collection</div><div class="item-grid" id="accessoryList"></div>
+    </section>
+    <section class="card shop-panel" id="panel-achievements"><div class="section-title"><h2>Bakery awards</h2><span id="achievementCount">0 unlocked</span></div><div class="achievement-list" id="achievementList"></div></section>
+    <section class="card shop-panel" id="panel-stats"><div class="section-title"><h2>Bakery statistics</h2><span>Your lifetime records.</span></div><div class="stats-grid" id="statsGrid"></div></section>
+  </section>
+</main>
+<div class="footer-note">Progress is stored in this browser on this device. No account, external assets or installation required.</div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-/* CORE */
-let cookies = 0;
-let clicks = 0;
-
-/* BUILDINGS */
-const buildings = {
-    cursor: { count: 0, base: 15, cps: 0.1, mult: 1 },
-    grandma: { count: 0, base: 100, cps: 1, mult: 1 }
-};
-
-/* UPGRADES */
-const upgrades = {
-    cursor: false,
-    grandma: false
-};
-
-/* ACCESSORIES */
-const accessoryPrices = {
-    hat: 50,
-    glasses: 75,
-    moustache: 100,
-    crown: 200
-};
-
-const accessoryOffsets = {
-    hat: { x: 60, y: -50, w: 180 },
-    glasses: { x: 50, y: 110, w: 200 },
-    moustache: { x: 85, y: 160, w: 130 },
-    crown: { x: 80, y: -70, w: 140 }
-};
-
-/* ELEMENTS */
-const cookiesEl = document.getElementById("cookiesCount");
-const cpsEl = document.getElementById("cpsCount");
-const clicksEl = document.getElementById("clicksCount");
-const cookieEl = document.getElementById("cookie");
-
-/* COOKIE CLICK */
-cookieEl.onclick = () => {
-    cookies++;
-    clicks++;
-    updateUI();
-};
-
-/* BUILDINGS */
-function price(name) {
-    return Math.floor(buildings[name].base * Math.pow(1.15, buildings[name].count));
-}
-
-function buyBuilding(name) {
-    const p = price(name);
-    if (cookies >= p) {
-        cookies -= p;
-        buildings[name].count++;
-        updateUI();
-    }
-}
-
-/* UPGRADES */
-function buyUpgrade(name) {
-    const cost = name === "cursor" ? 100 : 500;
-    if (!upgrades[name] && cookies >= cost) {
-        cookies -= cost;
-        upgrades[name] = true;
-        buildings[name].mult *= 2;
-        updateUI();
-    }
-}
-
-/* CPS */
-function totalCPS() {
-    return Object.values(buildings)
-        .reduce((a,b)=>a + b.count*b.cps*b.mult,0);
-}
-
-/* ACCESSORIES – MULTIPLE */
-function buyAccessory(type) {
-    if (clicks < accessoryPrices[type]) return;
-    clicks -= accessoryPrices[type];
-
-    const img = document.createElement("img");
-    img.className = "accessory";
-    img.style.left = accessoryOffsets[type].x + "px";
-    img.style.top = accessoryOffsets[type].y + "px";
-    img.style.width = accessoryOffsets[type].w + "px";
-
-    img.src = {
-        hat: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect x='20' y='50' width='160' height='30' fill='black'/><rect x='60' y='10' width='80' height='50' fill='black'/></svg>",
-        glasses: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='80'><rect x='10' y='20' width='80' height='40' rx='10' fill='black'/><rect x='130' y='20' width='80' height='40' rx='10' fill='black'/><rect x='90' y='35' width='40' height='10' fill='black'/></svg>",
-        moustache: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='60'><path d='M10 30 Q35 10 70 30 Q105 10 130 30 Q105 50 70 30 Q35 50 10 30' fill='black'/></svg>",
-        crown: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='90'><polygon points='10,80 30,20 60,80 90,20 120,80 140,20 140,80' fill='gold'/></svg>"
-    }[type];
-
-    document.getElementById("cookieWrapper").appendChild(img);
-    updateUI();
-}
-
-/* GAME LOOP */
-setInterval(() => {
-    cookies += totalCPS();
-    updateUI();
-}, 1000);
-
-/* UI */
-function updateUI() {
-    cookiesEl.textContent = Math.floor(cookies);
-    cpsEl.textContent = totalCPS().toFixed(1);
-    clicksEl.textContent = clicks;
-
-    cursorCount.textContent = buildings.cursor.count;
-    grandmaCount.textContent = buildings.grandma.count;
-    cursorPrice.textContent = price("cursor");
-    grandmaPrice.textContent = price("grandma");
-}
-
-updateUI();
+"use strict";
+const SAVE_KEY="cookieClickerEnhanced2_save_v1";
+const BUILDINGS=[
+ {id:"cursor",name:"Cursor",icon:"cursor",base:15,cps:.1,desc:"A tiny helper that clicks for you."},
+ {id:"grandma",name:"Grandma's Kitchen",icon:"grandma",base:100,cps:1,desc:"A kind baker with a legendary recipe."},
+ {id:"farm",name:"Cookie Farm",icon:"farm",base:550,cps:6,desc:"Grows the finest cookie ingredients."},
+ {id:"mine",name:"Chocolate Mine",icon:"mine",base:3000,cps:30,desc:"Digs up rich chocolate deposits."},
+ {id:"factory",name:"Cookie Factory",icon:"factory",base:12000,cps:130,desc:"Mass-produces freshly baked cookies."},
+ {id:"bank",name:"Cookie Bank",icon:"bank",base:55000,cps:600,desc:"Makes your cookie savings work."},
+ {id:"temple",name:"Cookie Temple",icon:"temple",base:260000,cps:2800,desc:"Blesses the ovens with extra dough."},
+ {id:"portal",name:"Cookie Portal",icon:"portal",base:1.4e6,cps:12500,desc:"Imports cookies from another dimension."},
+ {id:"lab",name:"Cookie Laboratory",icon:"lab",base:8e6,cps:65000,desc:"Discovers the science of perfect cookies."},
+ {id:"planet",name:"Cookie Planet",icon:"planet",base:5e7,cps:350000,desc:"An entire world dedicated to baking."},
+ {id:"time",name:"Time Bakery",icon:"time",base:3.3e8,cps:2e6,desc:"Bakes yesterday's cookies today."},
+ {id:"galaxy",name:"Galaxy Oven",icon:"galaxy",base:2.2e9,cps:1.25e7,desc:"Turns stardust into cosmic treats."}
+];
+const UPGRADES=[
+ {id:"strongFingers",name:"Strong Fingers",icon:"click",cost:50,desc:"+1 cookie per click.",type:"click",value:1},
+ {id:"steelFingers",name:"Steel Fingers",icon:"click",cost:500,desc:"+4 cookies per click.",type:"click",value:4},
+ {id:"goldenTouch",name:"Golden Touch",icon:"spark",cost:5000,desc:"+20 cookies per click.",type:"click",value:20},
+ {id:"grandmaRecipe",name:"Secret Recipe",icon:"book",cost:1000,desc:"Grandma kitchens produce 2× cookies.",type:"building",target:"grandma",value:2},
+ {id:"cursorBots",name:"Helpful Algorithms",icon:"gear",cost:1500,desc:"Cursors produce 2× cookies.",type:"building",target:"cursor",value:2},
+ {id:"fertilizer",name:"Magic Fertilizer",icon:"leaf",cost:6500,desc:"Farms produce 2× cookies.",type:"building",target:"farm",value:2},
+ {id:"deepDrills",name:"Deep Drills",icon:"pick",cost:25000,desc:"Mines produce 2× cookies.",type:"building",target:"mine",value:2},
+ {id:"assembly",name:"Assembly Lines",icon:"factory",cost:90000,desc:"Factories produce 2× cookies.",type:"building",target:"factory",value:2},
+ {id:"interest",name:"Compound Crumbs",icon:"chart",cost:300000,desc:"All buildings produce 1.25× cookies.",type:"global",value:1.25},
+ {id:"automation",name:"Full Automation",icon:"gear",cost:2e6,desc:"All buildings produce 1.5× cookies.",type:"global",value:1.5},
+ {id:"superClick",name:"Quantum Clicking",icon:"spark",cost:1e7,desc:"Doubles your click power.",type:"clickMult",value:2},
+ {id:"cosmicOvens",name:"Cosmic Ovens",icon:"star",cost:1e8,desc:"All buildings produce 2× cookies.",type:"global",value:2}
+];
+const ACCESSORIES=[
+ {id:"hat",name:"Classic Top Hat",icon:"hat",cost:50,slot:"headwear",slotName:"Headwear"},
+ {id:"crown",name:"Royal Crown",icon:"crown",cost:800,slot:"headwear",slotName:"Headwear"},
+ {id:"halo",name:"Golden Halo",icon:"halo",cost:50000,slot:"headwear",slotName:"Headwear"},
+ {id:"glasses",name:"Round Spectacles",icon:"glasses",cost:125,slot:"eyewear",slotName:"Eyewear"},
+ {id:"monocle",name:"Silver Monocle",icon:"monocle",cost:12000,slot:"eyewear",slotName:"Eyewear"},
+ {id:"moustache",name:"Handlebar Moustache",icon:"moustache",cost:250,slot:"face",slotName:"Face"},
+ {id:"bow",name:"Red Ribbon",icon:"bow",cost:1500,slot:"decoration",slotName:"Decoration"},
+ {id:"earrings",name:"Golden Earrings",icon:"earrings",cost:4500,slot:"earwear",slotName:"Earwear"}
+];
+const SLOT_ORDER=[["headwear","Headwear"],["eyewear","Eyewear"],["face","Face"],["decoration","Decoration"],["earwear","Earwear"]];
+const ACHIEVEMENTS=[
+ {id:"first",name:"First Batch",desc:"Bake 1 cookie.",test:s=>s.totalProduced>=1},
+ {id:"click100",name:"Busy Baker",desc:"Click 100 times.",test:s=>s.totalClicks>=100},
+ {id:"thousand",name:"Cookie Jar",desc:"Bake 1,000 cookies.",test:s=>s.totalProduced>=1000},
+ {id:"million",name:"Millionaire",desc:"Bake 1 million cookies.",test:s=>s.totalProduced>=1e6},
+ {id:"tenBuildings",name:"Business Owner",desc:"Own 10 buildings.",test:s=>totalBuildings(s)>=10},
+ {id:"factory",name:"Industrial Revolution",desc:"Own a Cookie Factory.",test:s=>s.buildings.factory>0},
+ {id:"accessory",name:"A Little Style",desc:"Collect an accessory.",test:s=>s.ownedAccessories.length>0},
+ {id:"upgrade5",name:"Inventor",desc:"Buy 5 upgrades.",test:s=>s.upgrades.length>=5},
+ {id:"billion",name:"Cookie Tycoon",desc:"Bake 1 billion cookies.",test:s=>s.totalProduced>=1e9}
+];
+const $=id=>document.getElementById(id);
+function freshState(){return{cookies:0,totalProduced:0,totalClicks:0,buildings:Object.fromEntries(BUILDINGS.map(b=>[b.id,0])),upgrades:[],ownedAccessories:[],equipped:{headwear:null,eyewear:null,face:null,decoration:null,earwear:null},achievements:[],startedAt:Date.now(),lastSave:Date.now(),goldenClicks:0};}
+let state=freshState(),soundOn=false,audioCtx=null,lastFrame=performance.now(),toastTimer=null,goldenButton=null;
+function fmt(n){if(!Number.isFinite(n))return"0";if(n<1000)return n.toLocaleString("en-US",{maximumFractionDigits:n<10?1:0});const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No"];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++;}return n.toFixed(n<10?2:n<100?1:0)+units[i];}
+function price(b){return Math.ceil(b.base*Math.pow(1.15,state.buildings[b.id]));}
+function upgradeOwned(id){return state.upgrades.includes(id);}
+function clickPower(){let p=1;for(const u of UPGRADES)if(upgradeOwned(u.id)&&u.type==="click")p+=u.value;if(upgradeOwned("superClick"))p*=2;return p;}
+function totalBuildings(s=state){return Object.values(s.buildings).reduce((a,b)=>a+b,0);}
+function buildingMultiplier(id){let m=1;for(const u of UPGRADES){if(upgradeOwned(u.id)&&u.type==="global")m*=u.value;if(upgradeOwned(u.id)&&u.type==="building"&&u.target===id)m*=u.value;}return m;}
+function cps(){return BUILDINGS.reduce((sum,b)=>sum+state.buildings[b.id]*b.cps*buildingMultiplier(b.id),0);}
+function gain(amount){if(!Number.isFinite(amount)||amount<=0)return;state.cookies+=amount;state.totalProduced+=amount;}
+function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900);}
+function playSound(freq=520){if(!soundOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.13);}catch(e){}}
+function floatText(text){const el=document.createElement("span");el.className="float";el.textContent=text;el.style.left=(38+Math.random()*24)+"%";el.style.top=(35+Math.random()*25)+"%";$("cookieStage").appendChild(el);setTimeout(()=>el.remove(),950);}
+function clickCookie(){const amount=clickPower();gain(amount);state.totalClicks++;floatText("+"+fmt(amount));playSound(620);renderTop();checkAchievements();}
+$("cookieButton").addEventListener("click",clickCookie);
+function buyBuilding(id){const b=BUILDINGS.find(x=>x.id===id);if(!b)return;const cost=price(b);if(state.cookies+1e-9<cost)return;state.cookies-=cost;state.buildings[id]++;playSound(420);showToast(b.name+" purchased");renderAll();checkAchievements();}
+function buyUpgrade(id){const u=UPGRADES.find(x=>x.id===id);if(!u||upgradeOwned(id)||state.cookies+1e-9<u.cost)return;state.cookies-=u.cost;state.upgrades.push(id);playSound(760);showToast("Upgrade purchased: "+u.name);renderAll();checkAchievements();}
+function buyAccessory(id){const a=ACCESSORIES.find(x=>x.id===id);if(!a||state.ownedAccessories.includes(id)||state.cookies+1e-9<a.cost)return;state.cookies-=a.cost;state.ownedAccessories.push(id);state.equipped[a.slot]=id;playSound(880);showToast(a.name+" equipped");renderAll();checkAchievements();}
+function equipAccessory(id){const a=ACCESSORIES.find(x=>x.id===id);if(!a||!state.ownedAccessories.includes(id))return;state.equipped[a.slot]=id;playSound(700);showToast(a.name+" equipped");renderAll();}
+function unequipSlot(slot){if(!Object.prototype.hasOwnProperty.call(state.equipped,slot))return;state.equipped[slot]=null;playSound(300);showToast("Accessory removed");renderAll();}
+function itemIcon(kind){const common='fill="none" stroke="#75543a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';const paths={
+ cursor:'<path d="M72 34 L220 170 L154 177 L184 244 L148 260 L118 191 L78 245Z" fill="#9a6037" stroke="#62402a" stroke-width="8"/>',
+ grandma:'<circle cx="150" cy="95" r="43" fill="#e1bd8d" stroke="#75543a" stroke-width="7"/><path d="M108 87 Q103 37 150 39 Q197 37 192 87" fill="#fff0d7" stroke="#75543a" stroke-width="7"/><path d="M105 170 Q150 126 195 170 L205 235 H95Z" fill="#9b6547" stroke="#75543a" stroke-width="7"/><circle cx="134" cy="96" r="4" fill="#493326"/><circle cx="166" cy="96" r="4" fill="#493326"/>',
+ farm:'<path d="M150 245 V87 M150 153 Q86 146 86 83 Q145 83 150 153Z M151 122 Q157 57 222 55 Q224 119 151 122Z" fill="#86a46a" stroke="#527344" stroke-width="7"/><path d="M95 250 H205" '+common+"/>",
+ mine:'<path d="M63 92 Q148 24 237 92 M150 55 L133 143" '+common+'/><path d="M115 145 L150 180 L185 145" '+common+'/>',
+ factory:'<path d="M52 235 V130 L112 163 V127 L171 163 V105 H240 V235Z" fill="#a96b45" stroke="#75543a" stroke-width="7"/><path d="M190 105 V48 H219 V105 M83 195 H105 M140 195 H162 M197 195 H219" '+common+'/>',
+ bank:'<path d="M45 95 L150 40 L255 95Z M60 220 H240 M78 105 V210 M126 105 V210 M174 105 V210 M222 105 V210" '+common+'/><path d="M45 235 H255" '+common+'/>',
+ temple:'<path d="M40 95 L150 42 L260 95Z M55 225 H245 M78 100 V211 M125 100 V211 M175 100 V211 M222 100 V211" '+common+'/>',
+ portal:'<ellipse cx="150" cy="150" rx="82" ry="105" stroke="#8f6ea0" stroke-width="14" fill="none"/><ellipse cx="150" cy="150" rx="54" ry="75" stroke="#c28c58" stroke-width="8" fill="none"/>',
+ lab:'<path d="M115 42 H185 M132 43 V133 L78 220 Q72 240 102 240 H198 Q228 240 222 220 L168 133 V43" '+common+'/><path d="M97 193 H203" stroke="#b48b58" stroke-width="16"/>',
+ planet:'<circle cx="150" cy="145" r="55" fill="#cfaa70" stroke="#75543a" stroke-width="7"/><ellipse cx="150" cy="145" rx="115" ry="37" transform="rotate(-25 150 145)" fill="none" stroke="#8a6546" stroke-width="9"/>',
+ time:'<path d="M92 42 H208 L150 133 L92 42Z M92 258 H208 L150 167 L92 258Z" fill="#c69a62" stroke="#75543a" stroke-width="7"/><path d="M110 42 Q110 150 150 150 Q190 150 190 258" '+common+'/>',
+ galaxy:'<path d="M45 160 C85 35 250 42 252 137 C255 227 91 264 60 190 C39 137 130 87 185 122 C218 144 196 186 157 184" '+common+'/><circle cx="150" cy="150" r="9" fill="#c08a4d"/>',
+ click:'<path d="M150 30 L170 113 L252 78 L196 150 L275 188 L185 190 L184 276 L145 206 L79 260 L112 180 L30 145 L119 134Z" fill="#c48b4f" stroke="#75543a" stroke-width="7"/>',
+ spark:'<path d="M150 24 L174 119 L266 150 L174 180 L150 276 L124 180 L34 150 L124 119Z" fill="#d5a74e" stroke="#8c602e" stroke-width="7"/>',
+ book:'<path d="M48 58 Q103 43 150 76 Q197 43 252 58 V235 Q198 218 150 251 Q102 218 48 235Z" fill="#d4b68a" stroke="#75543a" stroke-width="7"/><path d="M150 77 V250 M77 103 Q109 99 127 112 M174 112 Q194 99 225 103" '+common+'/>',
+ gear:'<circle cx="150" cy="150" r="54" fill="none" stroke="#8b694a" stroke-width="23" stroke-dasharray="18 10"/><circle cx="150" cy="150" r="20" fill="#c28c58"/>',
+ leaf:'<path d="M64 219 Q63 66 242 46 Q244 218 64 219Z" fill="#8da36c" stroke="#527344" stroke-width="7"/><path d="M72 220 L205 86" '+common+'/>',
+ pick:'<path d="M52 105 Q150 15 246 105 M150 65 L117 253" '+common+'/>',
+ chart:'<path d="M53 238 V55 M53 238 H250 M76 196 L122 150 L160 174 L225 91" '+common+'/><path d="M197 91 H225 V119" '+common+'/>',
+ star:'<path d="M150 25 L181 112 L272 115 L201 173 L225 263 L150 210 L75 263 L99 173 L28 115 L119 112Z" fill="#d3a64f" stroke="#8a602d" stroke-width="7"/>'
+};return `<svg viewBox="0 0 300 300" aria-hidden="true">${paths[kind]||paths.spark}</svg>`;}
+function accessoryArt(id){
+ const art={
+ hat:'<path d="M74 57 Q150 42 226 57 Q222 72 150 74 Q78 72 74 57Z" fill="#292321" stroke="#171413" stroke-width="5"/><path d="M106 57 L111 9 Q150 -1 189 9 L194 57 Q150 49 106 57Z" fill="#352c29" stroke="#171413" stroke-width="5"/><path d="M109 43 Q150 48 191 43 L193 55 Q150 49 107 55Z" fill="#9d3e2e"/><path d="M113 12 Q150 4 187 12" fill="none" stroke="#76635a" stroke-width="3" opacity=".7"/>',
+ crown:'<path d="M91 61 L78 20 L119 45 L149 4 L181 45 L222 20 L209 63 Q150 75 91 63Z" fill="#e3b341" stroke="#885b20" stroke-width="6" stroke-linejoin="round"/><path d="M89 58 Q150 68 211 58 L207 76 Q150 86 93 76Z" fill="#b8792b" stroke="#885b20" stroke-width="4"/><circle cx="119" cy="44" r="7" fill="#a84136"/><circle cx="150" cy="25" r="8" fill="#52829a"/><circle cx="181" cy="44" r="7" fill="#a84136"/>',
+ halo:'<ellipse cx="150" cy="30" rx="54" ry="15" fill="none" stroke="#d7a536" stroke-width="10"/><ellipse cx="150" cy="30" rx="54" ry="15" fill="none" stroke="#fff0a8" stroke-width="2"/>',
+ glasses:'<g fill="#263e4a" fill-opacity=".72" stroke="#2b2926" stroke-width="9"><rect x="65" y="106" width="79" height="51" rx="18"/><rect x="156" y="106" width="79" height="51" rx="18"/><path d="M143 124 Q150 116 157 124" fill="none"/></g><path d="M77 114 L95 114 M168 114 L188 114" stroke="#d8e4e6" stroke-width="5" stroke-linecap="round"/>',
+ monocle:'<circle cx="184" cy="133" r="33" fill="#a7d4da" fill-opacity=".2" stroke="#b28a47" stroke-width="8"/><circle cx="184" cy="133" r="26" fill="none" stroke="#f4d28a" stroke-width="2"/><path d="M205 160 Q219 183 211 208" fill="none" stroke="#b28a47" stroke-width="4"/><circle cx="211" cy="210" r="4" fill="#b28a47"/>',
+ moustache:'<path d="M150 178 C130 157 111 152 94 163 C78 174 76 195 91 202 C111 211 132 195 150 185 C168 195 189 211 209 202 C224 195 222 174 206 163 C189 152 170 157 150 178Z" fill="#39251d" stroke="#251913" stroke-width="4"/><path d="M147 178 Q150 174 153 178" stroke="#251913" stroke-width="4" fill="none"/>',
+ bow:'<path d="M204 81 Q167 48 162 89 Q164 119 205 105 Q246 120 249 89 Q244 51 204 81Z" fill="#ad3d35" stroke="#702a25" stroke-width="5"/><ellipse cx="205" cy="94" rx="10" ry="12" fill="#e6b45e" stroke="#702a25" stroke-width="4"/><path d="M201 105 L188 128 L210 119 L221 133 L217 105" fill="#ad3d35" stroke="#702a25" stroke-width="4"/>',
+ earrings:'<g fill="none" stroke="#b78028" stroke-width="7"><path d="M39 163 Q25 178 39 194 Q53 178 39 163Z M261 163 Q247 178 261 194 Q275 178 261 163Z"/></g><circle cx="39" cy="160" r="7" fill="#e6bd5d" stroke="#946523" stroke-width="3"/><circle cx="261" cy="160" r="7" fill="#e6bd5d" stroke="#946523" stroke-width="3"/>'
+ };return art[id]||"";}
+function accessorySvg(id){return `<svg viewBox="0 0 300 300" role="img" aria-label="${ACCESSORIES.find(a=>a.id===id)?.name||"Accessory"}">${accessoryArt(id)}</svg>`;}
+function itemButton(icon,name,desc,cost,owned,canBuy,action,extra=""){const btn=document.createElement("button");btn.className="shop-item"+(canBuy&&!owned?" affordable":"");btn.disabled=owned||!canBuy;btn.innerHTML=`<span class="item-icon">${itemIcon(icon)}</span><span class="item-copy"><span class="item-name">${name}${owned?'<span class="badge">Owned</span>':extra}</span><span class="item-desc">${desc}</span><span class="item-price">${owned?"Purchased":"Cookies: "+fmt(cost)}</span></span>`;if(!owned&&canBuy)btn.addEventListener("click",action);return btn;}
+function renderBuildings(){const root=$("buildingList");root.replaceChildren();for(const b of BUILDINGS){const cost=price(b),count=state.buildings[b.id],rate=b.cps*buildingMultiplier(b.id);const btn=itemButton(b.icon,`${b.name} <span class="badge">Owned: ${count}</span>`,`${b.desc} Each produces ${fmt(rate)} cookies/sec.`,cost,false,state.cookies>=cost,()=>buyBuilding(b.id));root.append(btn);}}
+function renderUpgrades(){const root=$("upgradeList");root.replaceChildren();for(const u of UPGRADES){const owned=upgradeOwned(u.id);root.append(itemButton(u.icon,u.name,u.desc,u.cost,owned,state.cookies>=u.cost,()=>buyUpgrade(u.id)));}}
+function renderEquipment(){const root=$("equipmentGrid");root.replaceChildren();for(const [slot,label] of SLOT_ORDER){const id=state.equipped[slot],a=ACCESSORIES.find(x=>x.id===id);const el=document.createElement("div");el.className="equip-slot";el.innerHTML=`<b>${label}</b><span>${a?a.name:"Empty"}</span>`;const btn=document.createElement("button");btn.textContent="Remove";btn.disabled=!a;btn.addEventListener("click",()=>unequipSlot(slot));el.append(btn);root.append(el);}}
+function renderAccessories(){const root=$("accessoryList");root.replaceChildren();for(const a of ACCESSORIES){const owned=state.ownedAccessories.includes(a.id),equipped=state.equipped[a.slot]===a.id;const item=document.createElement("div");item.className="shop-item";const preview=document.createElement("div");preview.className="accessory-preview";preview.innerHTML=accessorySvg(a.id);const copy=document.createElement("div");copy.className="item-copy";copy.innerHTML=`<div class="item-name">${a.name}${equipped?'<span class="badge">Equipped</span>':""}</div><div class="item-desc">${a.slotName} · ${owned?"In your collection":"A cosmetic item for your cookie."}</div><div class="item-price">${owned?"Owned":"Cookies: "+fmt(a.cost)}</div>`;const actions=document.createElement("div");actions.className="item-actions";if(!owned){const buy=document.createElement("button");buy.className="primary";buy.textContent="Buy & equip";buy.disabled=state.cookies<a.cost;buy.addEventListener("click",()=>buyAccessory(a.id));actions.append(buy);}else{const equip=document.createElement("button");equip.className="primary";equip.textContent=equipped?"Equipped":"Equip";equip.disabled=equipped;equip.addEventListener("click",()=>equipAccessory(a.id));const remove=document.createElement("button");remove.textContent="Unequip";remove.disabled=!equipped;remove.addEventListener("click",()=>unequipSlot(a.slot));actions.append(equip,remove);}copy.append(actions);item.append(preview,copy);root.append(item);}}
+function renderAccessoriesOnCookie(){const layer=$("accessoryLayer");layer.replaceChildren();for(const [slot] of SLOT_ORDER){const id=state.equipped[slot];if(!id)continue;const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 300 300");svg.setAttribute("class","accessory-art");svg.setAttribute("aria-hidden","true");svg.innerHTML=accessoryArt(id);layer.append(svg);}}
+function renderAchievements(){const root=$("achievementList");root.replaceChildren();let unlocked=0;for(let i=0;i<ACHIEVEMENTS.length;i++){const a=ACHIEVEMENTS[i],yes=state.achievements.includes(a.id);if(yes)unlocked++;const el=document.createElement("div");el.className="achievement"+(yes?"":" locked");el.innerHTML=`<b><span class="medal">${yes?"★":"·"}</span>${a.name}</b><small>${a.desc}</small>`;root.append(el);} $("achievementCount").textContent=unlocked+" / "+ACHIEVEMENTS.length+" unlocked";}
+function formatDuration(ms){let s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:`${m}m`;}
+function renderStats(){const rows=[["Lifetime cookies",fmt(state.totalProduced)],["Cookies per second",fmt(cps())],["Total clicks",fmt(state.totalClicks)],["Cookies per click",fmt(clickPower())],["Buildings owned",fmt(totalBuildings())],["Upgrades purchased",state.upgrades.length],["Accessories collected",state.ownedAccessories.length],["Golden cookies clicked",state.goldenClicks],["Current cookie jar",fmt(state.cookies)],["Time playing",formatDuration(Date.now()-state.startedAt)]];$("statsGrid").replaceChildren(...rows.map(([k,v])=>{const el=document.createElement("div");el.className="statbox";el.innerHTML=`<span>${k}</span><b>${v}</b>`;return el;}));}
+function renderTop(){$("cookies").textContent=fmt(state.cookies);$("cps").textContent=fmt(cps());$("clickPower").textContent=fmt(clickPower());const target=Math.max(25,Math.pow(10,Math.floor(Math.log10(Math.max(1,state.totalProduced)))+1));$("milestoneText").textContent=fmt(target)+" cookies";$("milestoneBar").style.width=Math.min(100,state.totalProduced/target*100)+"%";}
+function renderAll(){renderTop();renderBuildings();renderUpgrades();renderEquipment();renderAccessories();renderAccessoriesOnCookie();renderAchievements();renderStats();}
+function checkAchievements(){for(const a of ACHIEVEMENTS){if(!state.achievements.includes(a.id)&&a.test(state)){state.achievements.push(a.id);showToast("Achievement earned: "+a.name);playSound(980);}}}
+function saveGame(manual=false){try{state.lastSave=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(manual)showToast("Game saved.");}catch(e){if(manual)showToast("Could not save. Browser storage may be disabled.");}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;const data=JSON.parse(raw);if(!data||typeof data!=="object")return;const base=freshState();const legacyAccessories=Array.isArray(data.ownedAccessories)?data.ownedAccessories:(Array.isArray(data.accessories)?data.accessories:[]);const equipped={...base.equipped,...(data.equipped||{})};for(const id of legacyAccessories){const a=ACCESSORIES.find(x=>x.id===id);if(a&&!equipped[a.slot])equipped[a.slot]=id;}state={...base,...data,buildings:{...base.buildings,...(data.buildings||{})},upgrades:Array.isArray(data.upgrades)?data.upgrades.filter(id=>UPGRADES.some(u=>u.id===id)):[],ownedAccessories:legacyAccessories.filter(id=>ACCESSORIES.some(a=>a.id===id)),equipped,achievements:Array.isArray(data.achievements)?data.achievements.filter(id=>ACHIEVEMENTS.some(a=>a.id===id)):[]};for(const [slot] of SLOT_ORDER){const id=state.equipped[slot];if(!state.ownedAccessories.includes(id)||!ACCESSORIES.some(a=>a.id===id&&a.slot===slot))state.equipped[slot]=null;}for(const b of BUILDINGS)state.buildings[b.id]=Math.max(0,Math.floor(Number(state.buildings[b.id])||0));for(const k of ["cookies","totalProduced","totalClicks","goldenClicks"])state[k]=Math.max(0,Number(state[k])||0);const elapsed=Math.min(8*60*60,Math.max(0,(Date.now()-(Number(state.lastSave)||Date.now()))/1000));const offline=Math.min(cps()*elapsed,cps()*8*60*60);if(offline>0){gain(offline);setTimeout(()=>showToast("Welcome back. Offline baking: +"+fmt(offline)),500);}}catch(e){state=freshState();}}
+function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".shop-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+tab));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+$("saveBtn").addEventListener("click",()=>saveGame(true));
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent="Sound: "+(soundOn?"on":"off");$("soundBtn").setAttribute("aria-pressed",String(soundOn));if(soundOn)playSound();});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Start a new game? All saved progress will be deleted.")){localStorage.removeItem(SAVE_KEY);state=freshState();if(goldenButton){goldenButton.remove();goldenButton=null;}renderAll();showToast("A fresh batch begins.");}});
+function spawnGolden(){if(goldenButton||document.hidden)return;goldenButton=document.createElement("button");goldenButton.className="golden";goldenButton.setAttribute("aria-label","Collect golden cookie bonus");goldenButton.style.left=(12+Math.random()*76)+"vw";goldenButton.style.top=(18+Math.random()*65)+"vh";document.body.append(goldenButton);const current=goldenButton;const remove=()=>{if(goldenButton===current){current.remove();goldenButton=null;}};current.addEventListener("click",()=>{const bonus=Math.max(25,cps()*45,clickPower()*25);gain(bonus);state.goldenClicks++;remove();showToast("Golden crumb bonus: +"+fmt(bonus));playSound(1100);renderAll();checkAchievements();});setTimeout(remove,12000);}
+loadGame();renderAll();checkAchievements();
+let lastRefresh=0;
+function gameLoop(now){const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now;const production=cps()*dt;if(production>0)gain(production);renderTop();if(now-lastRefresh>500){renderBuildings();renderUpgrades();renderAccessories();renderEquipment();renderAchievements();renderStats();checkAchievements();lastRefresh=now;}requestAnimationFrame(gameLoop);}
+requestAnimationFrame(gameLoop);
+setInterval(()=>saveGame(false),10000);
+setInterval(spawnGolden,45000);
+window.addEventListener("beforeunload",()=>saveGame(false));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastFrame=performance.now();});
 </script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
