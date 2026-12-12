@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<title>Cookie Clicker – FULL FIXED</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #2b1d0e;
+    color: white;
+    display: flex;
+}
+
+/* LEFT */
+#left {
+    width: 40%;
+    text-align: center;
+    padding-top: 20px;
+}
+
+#cookieWrapper {
+    position: relative;
+    width: 300px;
+    margin: auto;
+}
+
+#cookie {
+    width: 300px;
+    cursor: pointer;
+}
+
+/* ACCESSORIES */
+.accessory {
+    position: absolute;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* RIGHT */
+#right {
+    width: 60%;
+    background: #3a260f;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.panel {
+    background: #4a3218;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    margin: 4px 0;
+    padding: 8px;
+    background: #6b4a1f;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT -->
+<div id="left">
+    <h2>🍪 Cookies: <span id="cookiesCount">0</span></h2>
+    <h3>CPS: <span id="cpsCount">0</span></h3>
+    <h4>Clicks: <span id="clicksCount">0</span></h4>
+
+    <div id="cookieWrapper">
+        <img id="cookie"
+        src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>
+        <circle cx='150' cy='150' r='140' fill='%23c68642'/>
+        <circle cx='110' cy='120' r='10' fill='%23333'/>
+        <circle cx='170' cy='160' r='12' fill='%23333'/>
+        <circle cx='140' cy='190' r='8' fill='%23333'/>
+        </svg>">
+    </div>
+</div>
+
+<!-- RIGHT -->
+<div id="right">
+
+<div class="panel">
+<h3>🏗️ Bygninger</h3>
+<button onclick="buyBuilding('cursor')">
+Cursor (<span id="cursorCount">0</span>) – <span id="cursorPrice">15</span>
+</button>
+<button onclick="buyBuilding('grandma')">
+Bedstemor (<span id="grandmaCount">0</span>) – <span id="grandmaPrice">100</span>
+</button>
+</div>
+
+<div class="panel">
+<h3>⬆️ Upgrades</h3>
+<button onclick="buyUpgrade('cursor')">Dobbelt Cursor (100 cookies)</button>
+<button onclick="buyUpgrade('grandma')">Dobbelt Bedstemor (500 cookies)</button>
+</div>
+
+<div class="panel">
+<h3>🎨 Accessories (Clicks)</h3>
+<button onclick="buyAccessory('hat')">🎩 Hat – 50</button>
+<button onclick="buyAccessory('glasses')">🕶️ Briller – 75</button>
+<button onclick="buyAccessory('moustache')">👨 Overskæg – 100</button>
+<button onclick="buyAccessory('crown')">👑 Krone – 200</button>
+</div>
+
+</div>
+
+<script>
+/* CORE */
+let cookies = 0;
+let clicks = 0;
+
+/* BUILDINGS */
+const buildings = {
+    cursor: { count: 0, base: 15, cps: 0.1, mult: 1 },
+    grandma: { count: 0, base: 100, cps: 1, mult: 1 }
+};
+
+/* UPGRADES */
+const upgrades = {
+    cursor: false,
+    grandma: false
+};
+
+/* ACCESSORIES */
+const accessoryPrices = {
+    hat: 50,
+    glasses: 75,
+    moustache: 100,
+    crown: 200
+};
+
+const accessoryOffsets = {
+    hat: { x: 60, y: -50, w: 180 },
+    glasses: { x: 50, y: 110, w: 200 },
+    moustache: { x: 85, y: 160, w: 130 },
+    crown: { x: 80, y: -70, w: 140 }
+};
+
+/* ELEMENTS */
+const cookiesEl = document.getElementById("cookiesCount");
+const cpsEl = document.getElementById("cpsCount");
+const clicksEl = document.getElementById("clicksCount");
+const cookieEl = document.getElementById("cookie");
+
+/* COOKIE CLICK */
+cookieEl.onclick = () => {
+    cookies++;
+    clicks++;
+    updateUI();
+};
+
+/* BUILDINGS */
+function price(name) {
+    return Math.floor(buildings[name].base * Math.pow(1.15, buildings[name].count));
+}
+
+function buyBuilding(name) {
+    const p = price(name);
+    if (cookies >= p) {
+        cookies -= p;
+        buildings[name].count++;
+        updateUI();
+    }
+}
+
+/* UPGRADES */
+function buyUpgrade(name) {
+    const cost = name === "cursor" ? 100 : 500;
+    if (!upgrades[name] && cookies >= cost) {
+        cookies -= cost;
+        upgrades[name] = true;
+        buildings[name].mult *= 2;
+        updateUI();
+    }
+}
+
+/* CPS */
+function totalCPS() {
+    return Object.values(buildings)
+        .reduce((a,b)=>a + b.count*b.cps*b.mult,0);
+}
+
+/* ACCESSORIES – MULTIPLE */
+function buyAccessory(type) {
+    if (clicks < accessoryPrices[type]) return;
+    clicks -= accessoryPrices[type];
+
+    const img = document.createElement("img");
+    img.className = "accessory";
+    img.style.left = accessoryOffsets[type].x + "px";
+    img.style.top = accessoryOffsets[type].y + "px";
+    img.style.width = accessoryOffsets[type].w + "px";
+
+    img.src = {
+        hat: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect x='20' y='50' width='160' height='30' fill='black'/><rect x='60' y='10' width='80' height='50' fill='black'/></svg>",
+        glasses: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='80'><rect x='10' y='20' width='80' height='40' rx='10' fill='black'/><rect x='130' y='20' width='80' height='40' rx='10' fill='black'/><rect x='90' y='35' width='40' height='10' fill='black'/></svg>",
+        moustache: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='60'><path d='M10 30 Q35 10 70 30 Q105 10 130 30 Q105 50 70 30 Q35 50 10 30' fill='black'/></svg>",
+        crown: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='90'><polygon points='10,80 30,20 60,80 90,20 120,80 140,20 140,80' fill='gold'/></svg>"
+    }[type];
+
+    document.getElementById("cookieWrapper").appendChild(img);
+    updateUI();
+}
+
+/* GAME LOOP */
+setInterval(() => {
+    cookies += totalCPS();
+    updateUI();
+}, 1000);
+
+/* UI */
+function updateUI() {
+    cookiesEl.textContent = Math.floor(cookies);
+    cpsEl.textContent = totalCPS().toFixed(1);
+    clicksEl.textContent = clicks;
+
+    cursorCount.textContent = buildings.cursor.count;
+    grandmaCount.textContent = buildings.grandma.count;
+    cursorPrice.textContent = price("cursor");
+    grandmaPrice.textContent = price("grandma");
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
